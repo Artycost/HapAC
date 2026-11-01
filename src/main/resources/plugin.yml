@@ -1,0 +1,13 @@
+name: FreakMedka
+version: '${version}'
+main: ru.freakMedka.FreakMedka
+api-version: '1.21'
+commands:
+  freakmedka:
+    description: Админ-команды медного данжа
+    permission: freakmedka.admin
+    aliases: [fm]
+permissions:
+  freakmedka.admin:
+    description: Доступ к админ-командам плагина
+    default: op

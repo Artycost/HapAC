@@ -1,0 +1,670 @@
+spawners:
+  p0:
+    world: rtp
+    x: 2784
+    y: -21
+    z: 3460
+  p1:
+    world: rtp
+    x: 2780
+    y: -21
+    z: 3480
+  p2:
+    world: rtp
+    x: 2794
+    y: -44
+    z: 3492
+  p3:
+    world: rtp
+    x: 2797
+    y: -38
+    z: 3468
+  p4:
+    world: rtp
+    x: 2803
+    y: -29
+    z: 3480
+  p5:
+    world: rtp
+    x: 2779
+    y: -30
+    z: 3485
+  p6:
+    world: rtp
+    x: 2788
+    y: -46
+    z: 3458
+  p7:
+    world: rtp
+    x: 2772
+    y: -46
+    z: 3464
+  p8:
+    world: rtp
+    x: 2781
+    y: -36
+    z: 3464
+vaults:
+  normal:
+    p0:
+      world: rtp
+      x: 2796
+      y: -27
+      z: 3480
+    p1:
+      world: rtp
+      x: 2803
+      y: -23
+      z: 3445
+    p2:
+      world: rtp
+      x: 2779
+      y: -20
+      z: 3466
+    p3:
+      world: rtp
+      x: 2779
+      y: -16
+      z: 3466
+    p4:
+      world: rtp
+      x: 2802
+      y: -38
+      z: 3500
+    p5:
+      world: rtp
+      x: 2796
+      y: -46
+      z: 3501
+    p6:
+      world: rtp
+      x: 2783
+      y: -49
+      z: 3492
+    p7:
+      world: rtp
+      x: 2796
+      y: -46
+      z: 3483
+    p8:
+      world: rtp
+      x: 2818
+      y: -37
+      z: 3474
+    p9:
+      world: rtp
+      x: 2818
+      y: -42
+      z: 3468
+    p10:
+      world: rtp
+      x: 2794
+      y: -37
+      z: 3462
+    p11:
+      world: rtp
+      x: 2797
+      y: -37
+      z: 3448
+    p12:
+      world: rtp
+      x: 2793
+      y: -15
+      z: 3480
+    p13:
+      world: rtp
+      x: 2791
+      y: -29
+      z: 3498
+    p14:
+      world: rtp
+      x: 2820
+      y: -20
+      z: 3480
+    p15:
+      world: rtp
+      x: 2789
+      y: -30
+      z: 3470
+    p16:
+      world: rtp
+      x: 2789
+      y: -30
+      z: 3458
+    p17:
+      world: rtp
+      x: 2791
+      y: -45
+      z: 3464
+  ominous:
+    p0:
+      world: rtp
+      x: 2768
+      y: -41
+      z: 3492
+    p1:
+      world: rtp
+      x: 2806
+      y: -36
+      z: 3480
+    p2:
+      world: rtp
+      x: 2795
+      y: -21
+      z: 3511
+    p3:
+      world: rtp
+      x: 2803
+      y: -21
+      z: 3496
+    p4:
+      world: rtp
+      x: 2767
+      y: -45
+      z: 3464
+    p5:
+      world: rtp
+      x: 2803
+      y: -19
+      z: 3461
+    p6:
+      world: rtp
+      x: 2803
+      y: -19
+      z: 3463
+barrels:
+  p0:
+    world: rtp
+    x: 2779
+    y: -21
+    z: 3460
+  p1:
+    world: rtp
+    x: 2809
+    y: -39
+    z: 3500
+  p2:
+    world: rtp
+    x: 2811
+    y: -39
+    z: 3486
+  p3:
+    world: rtp
+    x: 2808
+    y: -44
+    z: 3484
+  p4:
+    world: rtp
+    x: 2783
+    y: -47
+    z: 3484
+  p5:
+    world: rtp
+    x: 2794
+    y: -38
+    z: 3474
+  p6:
+    world: rtp
+    x: 2798
+    y: -38
+    z: 3457
+  p7:
+    world: rtp
+    x: 2790
+    y: -16
+    z: 3470
+  p8:
+    world: rtp
+    x: 2778
+    y: -30
+    z: 3490
+  p9:
+    world: rtp
+    x: 2790
+    y: -30
+    z: 3478
+  p10:
+    world: rtp
+    x: 2801
+    y: -21
+    z: 3508
+  p11:
+    world: rtp
+    x: 2790
+    y: -21
+    z: 3508
+  p12:
+    world: rtp
+    x: 2807
+    y: -21
+    z: 3496
+  p13:
+    world: rtp
+    x: 2821
+    y: -21
+    z: 3478
+  p14:
+    world: rtp
+    x: 2821
+    y: -21
+    z: 3482
+  p15:
+    world: rtp
+    x: 2779
+    y: -46
+    z: 3459
+  p16:
+    world: rtp
+    x: 2772
+    y: -46
+    z: 3457
+  p17:
+    world: rtp
+    x: 2772
+    y: -46
+    z: 3471
+  p18:
+    world: rtp
+    x: 2780
+    y: -46
+    z: 3469
+vases:
+  p0:
+    world: rtp
+    x: 2810
+    y: -28
+    z: 3480
+  p1:
+    world: rtp
+    x: 2810
+    y: -28
+    z: 3481
+  p2:
+    world: rtp
+    x: 2810
+    y: -27
+    z: 3487
+  p3:
+    world: rtp
+    x: 2810
+    y: -28
+    z: 3495
+  p4:
+    world: rtp
+    x: 2796
+    y: -28
+    z: 3495
+  p5:
+    world: rtp
+    x: 2796
+    y: -28
+    z: 3494
+  p6:
+    world: rtp
+    x: 2796
+    y: -28
+    z: 3487
+  p7:
+    world: rtp
+    x: 2797
+    y: -24
+    z: 3449
+  p8:
+    world: rtp
+    x: 2809
+    y: -24
+    z: 3448
+  p9:
+    world: rtp
+    x: 2804
+    y: -24
+    z: 3454
+  p10:
+    world: rtp
+    x: 2802
+    y: -24
+    z: 3454
+  p11:
+    world: rtp
+    x: 2803
+    y: -24
+    z: 3454
+  p12:
+    world: rtp
+    x: 2810
+    y: -26
+    z: 3459
+  p13:
+    world: rtp
+    x: 2810
+    y: -26
+    z: 3458
+  p14:
+    world: rtp
+    x: 2779
+    y: -21
+    z: 3459
+  p15:
+    world: rtp
+    x: 2779
+    y: -21
+    z: 3459
+  p16:
+    world: rtp
+    x: 2783
+    y: -21
+    z: 3455
+  p17:
+    world: rtp
+    x: 2784
+    y: -21
+    z: 3455
+  p18:
+    world: rtp
+    x: 2788
+    y: -21
+    z: 3459
+  p19:
+    world: rtp
+    x: 2783
+    y: -21
+    z: 3464
+  p20:
+    world: rtp
+    x: 2810
+    y: -28
+    z: 3472
+  p21:
+    world: rtp
+    x: 2808
+    y: -39
+    z: 3500
+  p22:
+    world: rtp
+    x: 2811
+    y: -39
+    z: 3487
+  p23:
+    world: rtp
+    x: 2809
+    y: -44
+    z: 3485
+  p24:
+    world: rtp
+    x: 2776
+    y: -44
+    z: 3500
+  p25:
+    world: rtp
+    x: 2776
+    y: -44
+    z: 3484
+  p26:
+    world: rtp
+    x: 2777
+    y: -44
+    z: 3484
+  p27:
+    world: rtp
+    x: 2784
+    y: -47
+    z: 3484
+  p28:
+    world: rtp
+    x: 2800
+    y: -38
+    z: 3480
+  p29:
+    world: rtp
+    x: 2812
+    y: -38
+    z: 3480
+  p30:
+    world: rtp
+    x: 2814
+    y: -36
+    z: 3458
+  p31:
+    world: rtp
+    x: 2814
+    y: -38
+    z: 3459
+  p32:
+    world: rtp
+    x: 2818
+    y: -38
+    z: 3462
+  p33:
+    world: rtp
+    x: 2799
+    y: -38
+    z: 3457
+  p34:
+    world: rtp
+    x: 2797
+    y: -38
+    z: 3450
+  p35:
+    world: rtp
+    x: 2812
+    y: -38
+    z: 3452
+  p36:
+    world: rtp
+    x: 2811
+    y: -38
+    z: 3452
+  p37:
+    world: rtp
+    x: 2810
+    y: -38
+    z: 3452
+  p38:
+    world: rtp
+    x: 2810
+    y: -38
+    z: 3452
+  p39:
+    world: rtp
+    x: 2789
+    y: -16
+    z: 3470
+  p40:
+    world: rtp
+    x: 2790
+    y: -16
+    z: 3490
+  p41:
+    world: rtp
+    x: 2791
+    y: -21
+    z: 3495
+  p42:
+    world: rtp
+    x: 2792
+    y: -21
+    z: 3494
+  p43:
+    world: rtp
+    x: 2789
+    y: -21
+    z: 3495
+  p44:
+    world: rtp
+    x: 2788
+    y: -21
+    z: 3494
+  p45:
+    world: rtp
+    x: 2779
+    y: -30
+    z: 3490
+  p46:
+    world: rtp
+    x: 2790
+    y: -30
+    z: 3494
+  p47:
+    world: rtp
+    x: 2790
+    y: -30
+    z: 3500
+  p48:
+    world: rtp
+    x: 2789
+    y: -30
+    z: 3500
+  p49:
+    world: rtp
+    x: 2789
+    y: -30
+    z: 3478
+  p50:
+    world: rtp
+    x: 2790
+    y: -21
+    z: 3509
+  p51:
+    world: rtp
+    x: 2790
+    y: -21
+    z: 3507
+  p52:
+    world: rtp
+    x: 2801
+    y: -21
+    z: 3509
+  p53:
+    world: rtp
+    x: 2801
+    y: -21
+    z: 3507
+  p54:
+    world: rtp
+    x: 2809
+    y: -21
+    z: 3496
+  p55:
+    world: rtp
+    x: 2808
+    y: -21
+    z: 3496
+  p56:
+    world: rtp
+    x: 2817
+    y: -21
+    z: 3484
+  p57:
+    world: rtp
+    x: 2819
+    y: -21
+    z: 3484
+  p58:
+    world: rtp
+    x: 2819
+    y: -21
+    z: 3476
+  p59:
+    world: rtp
+    x: 2817
+    y: -21
+    z: 3476
+  p60:
+    world: rtp
+    x: 2796
+    y: -21
+    z: 3488
+  p61:
+    world: rtp
+    x: 2796
+    y: -21
+    z: 3495
+  p62:
+    world: rtp
+    x: 2796
+    y: -21
+    z: 3472
+  p63:
+    world: rtp
+    x: 2810
+    y: -21
+    z: 3472
+  p64:
+    world: rtp
+    x: 2802
+    y: -29
+    z: 3456
+  p65:
+    world: rtp
+    x: 2802
+    y: -29
+    z: 3458
+  p66:
+    world: rtp
+    x: 2804
+    y: -29
+    z: 3456
+  p67:
+    world: rtp
+    x: 2804
+    y: -29
+    z: 3458
+  p68:
+    world: rtp
+    x: 2787
+    y: -31
+    z: 3473
+  p69:
+    world: rtp
+    x: 2779
+    y: -46
+    z: 3458
+  p70:
+    world: rtp
+    x: 2771
+    y: -46
+    z: 3457
+  p71:
+    world: rtp
+    x: 2773
+    y: -46
+    z: 3457
+  p72:
+    world: rtp
+    x: 2773
+    y: -46
+    z: 3471
+  p73:
+    world: rtp
+    x: 2771
+    y: -46
+    z: 3471
+  p74:
+    world: rtp
+    x: 2780
+    y: -46
+    z: 3470
+  p75:
+    world: rtp
+    x: 2779
+    y: -36
+    z: 3465
+  p76:
+    world: rtp
+    x: 2779
+    y: -36
+    z: 3464
+  p77:
+    world: rtp
+    x: 2779
+    y: -36
+    z: 3463
+schematics:
+  r0:
+    world: rtp
+    minX: 2763
+    minY: -55
+    minZ: 3427
+    maxX: 2841
+    maxY: -1
+    maxZ: 3513

@@ -1,0 +1,809 @@
+# ============================================================
+#  FreakMedka — медный данж
+# ============================================================
+
+# --- Вазы ---
+vases:
+  # какой узор будет на вазах (любой *_POTTERY_SHERD)
+  sherd: BLADE_POTTERY_SHERD
+  # сколько предметов падает из вазы
+  loot-count:
+    min: 2
+    max: 4
+  # через сколько секунд ваза респавнится (случайно между min и max)
+  respawn:
+    min-seconds: 30
+    max-seconds: 50
+  positions: {}
+
+# --- Рассадники испытаний ---
+spawners:
+  # список мобов, из которого случайно выбирается один вид на каждый цикл/обновление таймера
+  mob-types:
+  - ZOMBIE
+  - BOGGED
+  - CAVE_SPIDER
+  - SPIDER
+  - SKELETON
+  # характеристики мобов
+  mob-health: 20.0
+  mob-damage: 3.0
+  mob-speed: 0.23
+  # сколько мобов спавнится за одну волну (от 3 до 4 мобов)
+  mobs-per-wave:
+    min: 3
+    max: 4
+  # сколько всего мобов спавнит рассадник за битву (от 12 до 20)
+  total-mobs:
+    min: 12
+    max: 20
+  # задержка между волнами после убийства всех текущих мобов (в секундах)
+  wave-delay-seconds: 2
+  # радиус, при котором игрок активирует рассадник (в блоках)
+  trigger-radius: 5.0
+  # через сколько секунд рассадник снова готов (по умолчанию 6 минут = 360 секунд)
+  cooldown-seconds: 360
+  # формат голограммы с таймером над рассадником после закрытия
+  hologram-format: '&c{time}'
+  hologram-y-offset: 1.2
+  # шанс падения ключа испытаний с моба (0.08 = 8%)
+  trial-key-chance: 0.03
+  # шанс падения зловещего ключа (0.05 = 5%)
+  ominous-key-chance: 0.02
+  # сколько предметов падает из рассадника при открытии
+  loot-count:
+    min: 2
+    max: 4
+  positions: {}
+
+# --- Хранилища ---
+vaults:
+  # сколько предметов падает из хранилища
+  loot-count:
+    min: 2
+    max: 4
+  # через сколько секунд хранилище снова доступно (по умолчанию 8 минут = 480 секунд)
+  cooldown-seconds: 480
+  # формат голограммы с таймером над обычным хранилищем
+  hologram-format: '&c{time}'
+  # формат голограммы с таймером над зловещим хранилищем
+  ominous-hologram-format: '&c{time}'
+  hologram-y-offset: 1.2
+  positions: {}
+  ominous-positions: {}
+
+# --- Бочки ---
+barrels:
+  # сколько предметов спавнится в бочке
+  loot-count:
+    min: 5
+    max: 7
+  # кулдаун в секундах (по умолчанию 5 минут = 300 секунд)
+  cooldown-seconds: 300
+  # формат голограммы с таймером над бочкой после открытия
+  hologram-format: '&c{time}'
+  hologram-y-offset: 1.2
+  positions: {}
+
+# --- Схематика данжа (wand) ---
+schematic:
+  # через сколько секунд восстанавливаются сломанные блоки схемы
+  restore-min-seconds: 30
+  restore-max-seconds: 30
+  # через сколько секунд исчезают поставленные игроком блоки
+  place-fade-seconds: 15
+  regions: {}
+
+# --- Топ игроков (/freakmedka top) ---
+top:
+  # Очки за каждое действие для расчета общего рейтинга
+  points:
+    barrel-open: 5
+    mob-kill: 2
+    vase-break: 1
+  header: '&6[FreakMedka] &eТоп 3 покорителей данжа:'
+  empty: '&cСтатистика пока пуста.'
+  format: '&e{place}. &f{player} &7— &a{score} очков &7(Бочек: &e{barrels}&7, Мобов:
+    &e{mobs}&7, Ваз: &e{vases}&7)'
+
+# --- Лут ---
+# Настройка также доступна в игре: /freakmedka lutseetings <набор>
+# weight — относительный вес предмета: чем больше, тем чаще падает.
+loot:
+  vazi:
+    items:
+      item0:
+        item:
+          ==: org.bukkit.inventory.ItemStack
+          DataVersion: 4671
+          id: minecraft:totem_of_undying
+          count: 1
+          schema_version: 1
+        weight: 17.0
+      item1:
+        item:
+          ==: org.bukkit.inventory.ItemStack
+          DataVersion: 4671
+          id: minecraft:enchanted_golden_apple
+          count: 5
+          schema_version: 1
+        weight: 20.0
+      item2:
+        item:
+          ==: org.bukkit.inventory.ItemStack
+          DataVersion: 4671
+          id: minecraft:gunpowder
+          count: 8
+          schema_version: 1
+        weight: 23.0
+      item3:
+        item:
+          ==: org.bukkit.inventory.ItemStack
+          DataVersion: 4671
+          id: minecraft:golden_apple
+          count: 3
+          schema_version: 1
+        weight: 18.0
+      item4:
+        item:
+          ==: org.bukkit.inventory.ItemStack
+          DataVersion: 4671
+          id: minecraft:ancient_debris
+          count: 4
+          schema_version: 1
+        weight: 12.0
+      item5:
+        item:
+          ==: org.bukkit.inventory.ItemStack
+          DataVersion: 4671
+          id: minecraft:trial_key
+          count: 1
+          schema_version: 1
+        weight: 10.0
+      item6:
+        item:
+          ==: org.bukkit.inventory.ItemStack
+          DataVersion: 4671
+          id: minecraft:diamond
+          count: 4
+          schema_version: 1
+        weight: 20.0
+      item7:
+        item:
+          ==: org.bukkit.inventory.ItemStack
+          DataVersion: 4671
+          id: minecraft:frog_spawn_egg
+          count: 1
+          schema_version: 1
+        weight: 17.0
+      item8:
+        item:
+          ==: org.bukkit.inventory.ItemStack
+          DataVersion: 4671
+          id: minecraft:rabbit_spawn_egg
+          count: 1
+          schema_version: 1
+        weight: 20.0
+      item9:
+        item:
+          ==: org.bukkit.inventory.ItemStack
+          DataVersion: 4671
+          id: minecraft:splash_potion
+          count: 1
+          components:
+            minecraft:max_stack_size: '8'
+            minecraft:potion_contents: '{custom_color:0,custom_effects:[{amplifier:3b,duration:1200,id:"minecraft:strength",show_icon:1b},{amplifier:2b,duration:6000,id:"minecraft:speed",show_icon:1b},{duration:1200,id:"minecraft:haste",show_icon:1b},{amplifier:1b,duration:1,id:"minecraft:instant_damage",show_icon:1b}],potion:"minecraft:awkward"}'
+            minecraft:custom_name: '{extra:[{bold:1b,color:"#414345",text:"[★]"},{bold:1b,color:"white",text:"
+              "},{bold:1b,color:"#414345",text:"З"},{bold:1b,color:"#463E40",text:"е"},{bold:1b,color:"#4B393A",text:"л"},{bold:1b,color:"#503435",text:"ь"},{bold:1b,color:"#542E30",text:"е"},{bold:1b,color:"#59292A",text:"
+              "},{bold:1b,color:"#5E2425",text:"А"},{bold:1b,color:"#631F20",text:"с"},{bold:1b,color:"#681A1B",text:"с"},{bold:1b,color:"#6D1515",text:"а"},{bold:1b,color:"#710F10",text:"с"},{bold:1b,color:"#760A0B",text:"и"},{bold:1b,color:"#7B0505",text:"н"},{bold:1b,color:"#800000",text:"а"}],italic:0b,text:""}'
+            minecraft:custom_data: '{PublicBukkitValues:{"freakpotions:custom_id":"assasin","freakpotions:potion_uuid":"d9453c3a-fd16-4edf-87f7-8cc040736bb0"}}'
+          schema_version: 1
+        weight: 1.0
+      item10:
+        item:
+          ==: org.bukkit.inventory.ItemStack
+          DataVersion: 4671
+          id: minecraft:splash_potion
+          count: 1
+          components:
+            minecraft:max_stack_size: '8'
+            minecraft:potion_contents: '{custom_color:255,custom_effects:[{amplifier:1b,duration:1800,id:"minecraft:weakness",show_icon:1b},{amplifier:1b,duration:200,id:"minecraft:mining_fatigue",show_icon:1b},{amplifier:2b,duration:1800,id:"minecraft:wither",show_icon:1b},{duration:200,id:"minecraft:blindness",show_icon:1b}],potion:"minecraft:awkward"}'
+            minecraft:custom_name: '{extra:[{bold:1b,color:"#3F0D9A",text:"[★]"},{bold:1b,color:"white",text:"
+              "},{bold:1b,color:"#3F0D9A",text:"С"},{bold:1b,color:"#31209F",text:"н"},{bold:1b,color:"#2332A5",text:"о"},{bold:1b,color:"#1545AA",text:"т"},{bold:1b,color:"#0758AF",text:"в"},{bold:1b,color:"#0C66B8",text:"о"},{bold:1b,color:"#2371C4",text:"р"},{bold:1b,color:"#3A7CD1",text:"н"},{bold:1b,color:"#5287DD",text:"о"},{bold:1b,color:"#6992E9",text:"е"}],italic:0b,text:""}'
+            minecraft:custom_data: '{PublicBukkitValues:{"freakpotions:custom_id":"sleeping","freakpotions:potion_uuid":"c26cb49f-7b46-4696-acaf-1982b9b7611e"}}'
+          schema_version: 1
+        weight: 1.0
+  rassadnik:
+    items:
+      item0:
+        item:
+          ==: org.bukkit.inventory.ItemStack
+          DataVersion: 4671
+          id: minecraft:splash_potion
+          count: 1
+          components:
+            minecraft:max_stack_size: '8'
+            minecraft:potion_contents: '{custom_color:255,custom_effects:[{amplifier:1b,duration:1800,id:"minecraft:weakness",show_icon:1b},{amplifier:1b,duration:200,id:"minecraft:mining_fatigue",show_icon:1b},{amplifier:2b,duration:1800,id:"minecraft:wither",show_icon:1b},{duration:200,id:"minecraft:blindness",show_icon:1b}],potion:"minecraft:awkward"}'
+            minecraft:custom_name: '{extra:[{bold:1b,color:"#3F0D9A",text:"[★]"},{bold:1b,color:"white",text:"
+              "},{bold:1b,color:"#3F0D9A",text:"С"},{bold:1b,color:"#31209F",text:"н"},{bold:1b,color:"#2332A5",text:"о"},{bold:1b,color:"#1545AA",text:"т"},{bold:1b,color:"#0758AF",text:"в"},{bold:1b,color:"#0C66B8",text:"о"},{bold:1b,color:"#2371C4",text:"р"},{bold:1b,color:"#3A7CD1",text:"н"},{bold:1b,color:"#5287DD",text:"о"},{bold:1b,color:"#6992E9",text:"е"}],italic:0b,text:""}'
+            minecraft:custom_data: '{PublicBukkitValues:{"freakpotions:custom_id":"sleeping","freakpotions:potion_uuid":"4ec633f4-6e85-4b3f-8165-6e7f4d43708a"}}'
+          schema_version: 1
+        weight: 3.0
+      item1:
+        item:
+          ==: org.bukkit.inventory.ItemStack
+          DataVersion: 4671
+          id: minecraft:splash_potion
+          count: 1
+          components:
+            minecraft:max_stack_size: '8'
+            minecraft:potion_contents: '{custom_color:25600,custom_effects:[{amplifier:1b,duration:400,id:"minecraft:poison",show_icon:1b},{amplifier:1b,duration:400,id:"minecraft:wither",show_icon:1b},{amplifier:2b,duration:400,id:"minecraft:slowness",show_icon:1b},{amplifier:4b,duration:400,id:"minecraft:hunger",show_icon:1b},{duration:400,id:"minecraft:glowing",show_icon:1b}],potion:"minecraft:awkward"}'
+            minecraft:custom_name: '{extra:[{bold:1b,color:"#FFF73A",text:"[★]"},{bold:1b,color:"white",text:"
+              "},{bold:1b,color:"#FFF73A",text:"З"},{bold:1b,color:"#F7F550",text:"е"},{bold:1b,color:"#EEF366",text:"л"},{bold:1b,color:"#E6F17C",text:"ь"},{bold:1b,color:"#DDF093",text:"е"},{bold:1b,color:"#D5EEA9",text:"
+              "},{bold:1b,color:"#CCECBF",text:"Р"},{bold:1b,color:"#C4EDBF",text:"а"},{bold:1b,color:"#BCF0AA",text:"д"},{bold:1b,color:"#B4F394",text:"и"},{bold:1b,color:"#ABF67F",text:"а"},{bold:1b,color:"#A3F969",text:"ц"},{bold:1b,color:"#9BFC54",text:"и"},{bold:1b,color:"#93FF3E",text:"и"}],italic:0b,text:""}'
+            minecraft:custom_data: '{PublicBukkitValues:{"freakpotions:custom_id":"radiation","freakpotions:potion_uuid":"513a6c31-8e9a-4152-b810-c279ec503c00"}}'
+          schema_version: 1
+        weight: 4.0
+      item2:
+        item:
+          ==: org.bukkit.inventory.ItemStack
+          DataVersion: 4671
+          id: minecraft:splash_potion
+          count: 1
+          components:
+            minecraft:max_stack_size: '8'
+            minecraft:potion_contents: '{custom_color:8453888,custom_effects:[{duration:12000,id:"minecraft:resistance",show_icon:1b},{duration:12000,id:"minecraft:fire_resistance",show_icon:1b},{amplifier:2b,duration:1200,id:"minecraft:health_boost",show_icon:1b},{amplifier:2b,duration:18000,id:"minecraft:invisibility",show_icon:1b}],potion:"minecraft:awkward"}'
+            minecraft:custom_name: '{extra:[{bold:1b,color:"#D1FF5B",text:"[★]"},{bold:1b,color:"white",text:"
+              "},{bold:1b,color:"#D1FF5B",text:"З"},{bold:1b,color:"#D6FF6C",text:"е"},{bold:1b,color:"#DBFF7D",text:"л"},{bold:1b,color:"#E0FF8E",text:"ь"},{bold:1b,color:"#E4FFA0",text:"е"},{bold:1b,color:"#E9FFB1",text:"
+              "},{bold:1b,color:"#EEFFC2",text:"П"},{bold:1b,color:"#F3FFD3",text:"а"},{bold:1b,color:"#EEFFC2",text:"л"},{bold:1b,color:"#E9FFB1",text:"л"},{bold:1b,color:"#E4FFA0",text:"а"},{bold:1b,color:"#E0FF8E",text:"д"},{bold:1b,color:"#DBFF7D",text:"и"},{bold:1b,color:"#D6FF6C",text:"н"},{bold:1b,color:"#D1FF5B",text:"а"}],italic:0b,text:""}'
+            minecraft:custom_data: '{PublicBukkitValues:{"freakpotions:custom_id":"palladin","freakpotions:potion_uuid":"4c4825d5-dacc-4d14-998b-d75b8c5b99d2"}}'
+          schema_version: 1
+        weight: 5.0
+      item3:
+        item:
+          ==: org.bukkit.inventory.ItemStack
+          DataVersion: 4671
+          id: minecraft:player_head
+          count: 1
+          components:
+            minecraft:profile: '{id:[I;-670444963,-577359109,-1946225396,1755576851],name:"",properties:[{name:"textures",value:"ewogICJ0aW1lc3RhbXAiIDogMTc1MDI3ODUzMjE4MywKICAicHJvZmlsZUlkIiA6ICI1OGZmZWI5NTMxNGQ0ODcwYTQwYjVjYjQyZDRlYTU5OCIsCiAgInByb2ZpbGVOYW1lIiA6ICJTa2luREJuZXQiLAogICJzaWduYXR1cmVSZXF1aXJlZCIgOiB0cnVlLAogICJ0ZXh0dXJlcyIgOiB7CiAgICAiU0tJTiIgOiB7CiAgICAgICJ1cmwiIDogImh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvM2UzYzExOGQ2OTZkOTEwZTU0ZGUwMmNhNGQ4MDc1NDNmOWIxOGMwMDhjOTgzOGQyZmY2OTM3NzYyMmZiMWQzMiIsCiAgICAgICJtZXRhZGF0YSIgOiB7CiAgICAgICAgIm1vZGVsIiA6ICJzbGltIgogICAgICB9CiAgICB9CiAgfQp9"}]}'
+            minecraft:attribute_modifiers: '[{amount:4.0d,id:"funtalismans:attr_sphere-gidra_max_health_offhand",operation:"add_value",slot:"offhand",type:"minecraft:max_health"},{amount:2.0d,id:"funtalismans:attr_sphere-gidra_armor_offhand",operation:"add_value",slot:"offhand",type:"minecraft:armor"},{amount:0.5d,id:"funtalismans:attr_sphere-gidra_submerged_mining_speed_offhand",operation:"add_multiplied_base",slot:"offhand",type:"minecraft:submerged_mining_speed"},{amount:0.5d,id:"funtalismans:attr_sphere-gidra_oxygen_bonus_offhand",operation:"add_multiplied_base",slot:"offhand",type:"minecraft:oxygen_bonus"}]'
+            minecraft:lore: '[{color:"gray",italic:0b,text:"Живучесть темных глубин"},{color:"gray",italic:0b,text:"Оберегает
+              хозяина,"},{color:"gray",italic:0b,text:"Даруя силы в воде."}]'
+            minecraft:custom_name: '{extra:[{color:"#FF0000",text:"[★]"},{color:"#FF6600",text:"
+              Сфера Гидры"}],italic:0b,text:""}'
+            minecraft:custom_data: '{PublicBukkitValues:{"funtalismans:talisman_definition_hash":"df2df8b9737d3a0ddf97250655dfa6e2e0b1059e539e5cddcd4bf541e653b9cc","funtalismans:talisman_id":"sphere-gidra","funtalismans:texture":"base64:ewogICJ0aW1lc3RhbXAiIDogMTc1MDI3ODUzMjE4MywKICAicHJvZmlsZUlkIiA6ICI1OGZmZWI5NTMxNGQ0ODcwYTQwYjVjYjQyZDRlYTU5OCIsCiAgInByb2ZpbGVOYW1lIiA6ICJTa2luREJuZXQiLAogICJzaWduYXR1cmVSZXF1aXJlZCIgOiB0cnVlLAogICJ0ZXh0dXJlcyIgOiB7CiAgICAiU0tJTiIgOiB7CiAgICAgICJ1cmwiIDogImh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvM2UzYzExOGQ2OTZkOTEwZTU0ZGUwMmNhNGQ4MDc1NDNmOWIxOGMwMDhjOTgzOGQyZmY2OTM3NzYyMmZiMWQzMiIsCiAgICAgICJtZXRhZGF0YSIgOiB7CiAgICAgICAgIm1vZGVsIiA6ICJzbGltIgogICAgICB9CiAgICB9CiAgfQp9"}}'
+          schema_version: 1
+        weight: 13.0
+      item4:
+        item:
+          ==: org.bukkit.inventory.ItemStack
+          DataVersion: 4671
+          id: minecraft:totem_of_undying
+          count: 1
+          components:
+            minecraft:attribute_modifiers: '[{amount:2.5d,id:"funtalismans:attr_tal-demona_attack_damage_offhand",operation:"add_value",slot:"offhand",type:"minecraft:attack_damage"},{amount:0.1d,id:"funtalismans:attr_tal-demona_attack_speed_offhand",operation:"add_multiplied_base",slot:"offhand",type:"minecraft:attack_speed"}]'
+            minecraft:lore: '[{color:"gray",italic:0b,text:"Печать разжигает ярость,"},{color:"gray",italic:0b,text:"Ускоряя
+              удары сердца"},{color:"gray",italic:0b,text:"И силу каждой атаки."}]'
+            minecraft:enchantment_glint_override: 1b
+            minecraft:custom_name: '{extra:[{color:"#FF0000",text:"[★]"},{color:"#FF6600",text:"
+              Талисман Демона"}],italic:0b,text:""}'
+            minecraft:custom_model_data: '{floats:[3.0f]}'
+            minecraft:custom_data: '{PublicBukkitValues:{"funtalismans:talisman_definition_hash":"4b15e37d5f42da56bfcd3087e100af6573cc3f590047c1e78d5e30958129dc9a","funtalismans:talisman_id":"tal-demona"}}'
+          schema_version: 1
+        weight: 15.0
+      item5:
+        item:
+          ==: org.bukkit.inventory.ItemStack
+          DataVersion: 4671
+          id: minecraft:totem_of_undying
+          count: 1
+          components:
+            minecraft:attribute_modifiers: '[{amount:4.0d,id:"funtalismans:attr_tal-krush_max_health_offhand",operation:"add_value",slot:"offhand",type:"minecraft:max_health"},{amount:3.0d,id:"funtalismans:attr_tal-krush_attack_damage_offhand",operation:"add_value",slot:"offhand",type:"minecraft:attack_damage"},{amount:2.0d,id:"funtalismans:attr_tal-krush_armor_toughness_offhand",operation:"add_value",slot:"offhand",type:"minecraft:armor_toughness"},{amount:2.0d,id:"funtalismans:attr_tal-krush_armor_offhand",operation:"add_value",slot:"offhand",type:"minecraft:armor"}]'
+            minecraft:lore: '[{color:"gray",italic:0b,text:"Легендарный символ."},{color:"gray",italic:0b,text:"Несокрушимая
+              мощь,"},{color:"gray",italic:0b,text:"Ломающая преграды."}]'
+            minecraft:enchantment_glint_override: 1b
+            minecraft:custom_name: '{extra:[{bold:1b,color:"#8D0000",obfuscated:1b,text:"xxx"},{bold:1b,color:"#8D0000",text:"
+              "},{bold:1b,color:"#990000",text:"Т"},{bold:1b,color:"#A50000",text:"а"},{bold:1b,color:"#B10000",text:"л"},{bold:1b,color:"#BD0000",text:"и"},{bold:1b,color:"#C90000",text:"с"},{bold:1b,color:"#D50000",text:"м"},{bold:1b,color:"#E10000",text:"а"},{bold:1b,color:"#ED0000",text:"н"},{bold:1b,color:"#F90000",text:"
+              К"},{bold:1b,color:"#ED0000",text:"р"},{bold:1b,color:"#E10000",text:"у"},{bold:1b,color:"#D50000",text:"ш"},{bold:1b,color:"#C90000",text:"и"},{bold:1b,color:"#BD0000",text:"т"},{bold:1b,color:"#B10000",text:"е"},{bold:1b,color:"#A50000",text:"л"},{bold:1b,color:"#990000",text:"я"},{bold:1b,color:"#8D0000",text:"
+              "},{bold:1b,color:"#8D0000",obfuscated:1b,text:"xxx"}],italic:0b,text:""}'
+            minecraft:custom_model_data: '{floats:[6.0f]}'
+            minecraft:custom_data: '{PublicBukkitValues:{"funtalismans:talisman_definition_hash":"cdf231ea847ff2ecf2e0758f64c645440491bd3e3409f6a0efbf3d1f141ed1f8","funtalismans:talisman_id":"tal-krush"}}'
+          schema_version: 1
+        weight: 3.0
+      item6:
+        item:
+          ==: org.bukkit.inventory.ItemStack
+          DataVersion: 4671
+          id: minecraft:crossbow
+          count: 1
+          components:
+            minecraft:repair_cost: '7'
+            minecraft:lore: '[{extra:[{bold:0b,color:"gray",italic:0b,obfuscated:0b,strikethrough:0b,text:"Пронзающая
+              стрела V",underlined:0b}],text:""}]'
+            minecraft:custom_name: '{extra:[{bold:0b,color:"#BF0000",italic:0b,obfuscated:1b,strikethrough:0b,text:"sss
+              ",underlined:0b},{bold:1b,color:"#BF0000",italic:0b,obfuscated:0b,strikethrough:0b,text:"А",underlined:0b},{bold:1b,color:"#C70000",italic:0b,obfuscated:0b,strikethrough:0b,text:"р",underlined:0b},{bold:1b,color:"#CF0000",italic:0b,obfuscated:0b,strikethrough:0b,text:"б",underlined:0b},{bold:1b,color:"#D70000",italic:0b,obfuscated:0b,strikethrough:0b,text:"а",underlined:0b},{bold:1b,color:"#DF0000",italic:0b,obfuscated:0b,strikethrough:0b,text:"л",underlined:0b},{bold:1b,color:"#E70000",italic:0b,obfuscated:0b,strikethrough:0b,text:"е",underlined:0b},{bold:1b,color:"#EF0000",italic:0b,obfuscated:0b,strikethrough:0b,text:"т
+              ",underlined:0b},{bold:1b,color:"#FF0000",italic:0b,obfuscated:0b,strikethrough:0b,text:"К",underlined:0b},{bold:1b,color:"#EE0101",italic:0b,obfuscated:0b,strikethrough:0b,text:"р",underlined:0b},{bold:1b,color:"#DD0202",italic:0b,obfuscated:0b,strikethrough:0b,text:"у",underlined:0b},{bold:1b,color:"#CC0303",italic:0b,obfuscated:0b,strikethrough:0b,text:"ш",underlined:0b},{bold:1b,color:"#BB0404",italic:0b,obfuscated:0b,strikethrough:0b,text:"и",underlined:0b},{bold:1b,color:"#AA0505",italic:0b,obfuscated:0b,strikethrough:0b,text:"т",underlined:0b},{bold:1b,color:"#990606",italic:0b,obfuscated:0b,strikethrough:0b,text:"е",underlined:0b},{bold:1b,color:"#880707",italic:0b,obfuscated:0b,strikethrough:0b,text:"л",underlined:0b},{bold:1b,color:"#770808",italic:0b,obfuscated:0b,strikethrough:0b,text:"я
+              ",underlined:0b},{bold:1b,color:"#770808",italic:0b,obfuscated:1b,strikethrough:0b,text:"sss",underlined:0b}],text:""}'
+            minecraft:enchantments: '{"minecraft:mending":1,"minecraft:multishot":1,"minecraft:quick_charge":3,"minecraft:unbreaking":3}'
+            minecraft:custom_data: '{PublicBukkitValues:{"freakenchants:fe_piercing_arrow":5,"freakenchants:fe_unbreaking":3,"itemrenamerreloaded:customname_notconverted":"§x§B§F§0§0§0§0§ksss
+              §x§B§F§0§0§0§0§lА§x§C§7§0§0§0§0§lр§x§C§F§0§0§0§0§lб§x§D§7§0§0§0§0§lа§x§D§F§0§0§0§0§lл§x§E§7§0§0§0§0§lе§x§E§F§0§0§0§0§lт
+              §x§F§F§0§0§0§0§lК§x§E§E§0§1§0§1§lр§x§D§D§0§2§0§2§lу§x§C§C§0§3§0§3§lш§x§B§B§0§4§0§4§lи§x§A§A§0§5§0§5§lт§x§9§9§0§6§0§6§lе§x§8§8§0§7§0§7§lл§x§7§7§0§8§0§8§lя
+              §ksss"}}'
+          schema_version: 1
+        weight: 14.0
+      item7:
+        item:
+          ==: org.bukkit.inventory.ItemStack
+          DataVersion: 4671
+          id: minecraft:mace
+          count: 1
+          components:
+            minecraft:repair_cost: '7'
+            minecraft:lore: '[{extra:[{bold:0b,color:"gray",italic:0b,obfuscated:0b,strikethrough:0b,text:"Опытный
+              III",underlined:0b}],text:""},{extra:[{bold:0b,color:"gray",italic:0b,obfuscated:0b,strikethrough:0b,text:"Вампиризм
+              II",underlined:0b}],text:""},{extra:[{bold:0b,color:"gray",italic:0b,obfuscated:0b,strikethrough:0b,text:"Окисление
+              II",underlined:0b}],text:""},{extra:[{bold:0b,color:"gray",italic:0b,obfuscated:0b,strikethrough:0b,text:"Яд
+              III",underlined:0b}],text:""},{extra:[{bold:0b,color:"gray",italic:0b,obfuscated:0b,strikethrough:0b,text:"Детекция
+              III",underlined:0b}],text:""}]'
+            minecraft:enchantments: '{"minecraft:bane_of_arthropods":7,"minecraft:breach":3,"minecraft:density":5,"minecraft:fire_aspect":2,"minecraft:looting":5,"minecraft:mending":1,"minecraft:sharpness":7,"minecraft:smite":7,"minecraft:sweeping_edge":3,"minecraft:unbreaking":5}'
+            minecraft:custom_name: '{extra:[{bold:0b,color:"#BF0000",italic:0b,obfuscated:1b,strikethrough:0b,text:"sss
+              ",underlined:0b},{bold:1b,color:"#BF0000",italic:0b,obfuscated:0b,strikethrough:0b,text:"Б",underlined:0b},{bold:1b,color:"#C70000",italic:0b,obfuscated:0b,strikethrough:0b,text:"у",underlined:0b},{bold:1b,color:"#CF0000",italic:0b,obfuscated:0b,strikethrough:0b,text:"л",underlined:0b},{bold:1b,color:"#D70000",italic:0b,obfuscated:0b,strikethrough:0b,text:"а",underlined:0b},{bold:1b,color:"#DF0000",italic:0b,obfuscated:0b,strikethrough:0b,text:"в",underlined:0b},{bold:1b,color:"#E70000",italic:0b,obfuscated:0b,strikethrough:0b,text:"а
+              ",underlined:0b},{bold:1b,color:"#F70000",italic:0b,obfuscated:0b,strikethrough:0b,text:"К",underlined:0b},{bold:1b,color:"#FF0000",italic:0b,obfuscated:0b,strikethrough:0b,text:"р",underlined:0b},{bold:1b,color:"#EC0101",italic:0b,obfuscated:0b,strikethrough:0b,text:"у",underlined:0b},{bold:1b,color:"#D80202",italic:0b,obfuscated:0b,strikethrough:0b,text:"ш",underlined:0b},{bold:1b,color:"#C50303",italic:0b,obfuscated:0b,strikethrough:0b,text:"и",underlined:0b},{bold:1b,color:"#B10505",italic:0b,obfuscated:0b,strikethrough:0b,text:"т",underlined:0b},{bold:1b,color:"#9E0606",italic:0b,obfuscated:0b,strikethrough:0b,text:"е",underlined:0b},{bold:1b,color:"#8A0707",italic:0b,obfuscated:0b,strikethrough:0b,text:"л",underlined:0b},{bold:1b,color:"#770808",italic:0b,obfuscated:0b,strikethrough:0b,text:"я
+              ",underlined:0b},{bold:1b,color:"#770808",italic:0b,obfuscated:1b,strikethrough:0b,text:"sss",underlined:0b}],text:""}'
+            minecraft:custom_data: '{PublicBukkitValues:{"freakenchants:fe_bane_of_arthropods":7,"freakenchants:fe_detection":3,"freakenchants:fe_experienced":3,"freakenchants:fe_looting":5,"freakenchants:fe_oxidation":2,"freakenchants:fe_poison":3,"freakenchants:fe_sharpness":7,"freakenchants:fe_smite":7,"freakenchants:fe_unbreaking":5,"freakenchants:fe_vampirism":2,"itemrenamerreloaded:customname_notconverted":"§x§B§F§0§0§0§0§ksss
+              §x§B§F§0§0§0§0§lБ§x§C§7§0§0§0§0§lу§x§C§F§0§0§0§0§lл§x§D§7§0§0§0§0§lа§x§D§F§0§0§0§0§lв§x§E§7§0§0§0§0§lа
+              §x§F§7§0§0§0§0§lК§x§F§F§0§0§0§0§lр§x§E§C§0§1§0§1§lу§x§D§8§0§2§0§2§lш§x§C§5§0§3§0§3§lи§x§B§1§0§5§0§5§lт§x§9§E§0§6§0§6§lе§x§8§A§0§7§0§7§lл§x§7§7§0§8§0§8§lя
+              §ksss"}}'
+          schema_version: 1
+        weight: 1.0
+      item8:
+        item:
+          ==: org.bukkit.inventory.ItemStack
+          DataVersion: 4671
+          id: minecraft:splash_potion
+          count: 1
+          components:
+            minecraft:max_stack_size: '8'
+            minecraft:potion_contents: '{custom_color:16737996,custom_effects:[{amplifier:8b,duration:200,id:"minecraft:slowness",show_icon:1b},{amplifier:4b,duration:400,id:"minecraft:speed",show_icon:1b},{amplifier:8b,duration:100,id:"minecraft:blindness",show_icon:1b},{duration:3600,id:"minecraft:glowing",show_icon:1b}],potion:"minecraft:awkward"}'
+            minecraft:custom_name: '{extra:[{bold:1b,color:"#FF1493",text:"[★]"},{bold:1b,color:"white",text:"
+              "},{bold:1b,color:"#FF0055",text:"Х"},{bold:1b,color:"#FF3F3D",text:"л"},{bold:1b,color:"#FF7E24",text:"о"},{bold:1b,color:"#FFBD0C",text:"п"},{bold:1b,color:"#DBE21D",text:"у"},{bold:1b,color:"#92EC57",text:"ш"},{bold:1b,color:"#49F592",text:"к"},{bold:1b,color:"#00FFCC",text:"а"}],italic:0b,text:""}'
+            minecraft:custom_data: '{PublicBukkitValues:{"freakpotions:custom_id":"clapper","freakpotions:potion_uuid":"c5c34e30-df1d-46b0-9815-80352ea17f14"}}'
+          schema_version: 1
+        weight: 13.0
+      item9:
+        item:
+          ==: org.bukkit.inventory.ItemStack
+          DataVersion: 4671
+          id: minecraft:splash_potion
+          count: 1
+          components:
+            minecraft:max_stack_size: '8'
+            minecraft:potion_contents: '{custom_color:16777215,custom_effects:[{amplifier:2b,duration:1200,id:"minecraft:regeneration",show_icon:1b},{amplifier:1b,duration:12000,id:"minecraft:invisibility",show_icon:1b},{amplifier:1b,duration:1,id:"minecraft:instant_health",show_icon:1b}],potion:"minecraft:awkward"}'
+            minecraft:custom_name: '{extra:[{bold:1b,color:"#FFFFCB",text:"[★]"},{bold:1b,color:"white",text:"
+              "},{bold:1b,color:"#FFFFCB",text:"С"},{bold:1b,color:"#FFFFBC",text:"в"},{bold:1b,color:"#FFFFAC",text:"я"},{bold:1b,color:"#FFFF9D",text:"т"},{bold:1b,color:"#FFFF8E",text:"а"},{bold:1b,color:"#FFFF7F",text:"я"},{bold:1b,color:"#FFFE6F",text:"
+              "},{bold:1b,color:"#FFFE60",text:"в"},{bold:1b,color:"#FFFE51",text:"о"},{bold:1b,color:"#FFFE41",text:"д"},{bold:1b,color:"#FFFE32",text:"а"}],italic:0b,text:""}'
+            minecraft:custom_data: '{PublicBukkitValues:{"freakpotions:custom_id":"holy_water","freakpotions:potion_uuid":"c1e1b10c-3b13-4a49-965a-fa9b494b3783"}}'
+          schema_version: 1
+        weight: 6.0
+      item10:
+        item:
+          ==: org.bukkit.inventory.ItemStack
+          DataVersion: 4671
+          id: minecraft:tipped_arrow
+          count: 32
+          components:
+            minecraft:lore: '[{color:"red",italic:0b,text:"Замедление 9 (0:05)"},{color:"red",italic:0b,text:"Утомление
+              III (0:02)"},"",{color:"light_purple",italic:0b,text:"При применении:"},{color:"red",italic:0b,text:"-150%
+              Скорость"},{color:"red",italic:0b,text:"-30% Скорость атаки"}]'
+            minecraft:potion_contents: '{custom_color:48636}'
+            minecraft:custom_name: '{extra:[{color:"#00BDFC",text:"["},{color:"#00BAFC",text:"★"},{color:"#00B8FC",text:"]"},{color:"#00B5FC",text:"
+              "},{color:"#00B3FC",text:"С"},{color:"#00B0FC",text:"т"},{color:"#00AEFC",text:"р"},{color:"#00ABFC",text:"е"},{color:"#00A9FC",text:"л"},{color:"#00A6FC",text:"а"},{color:"#00A4FC",text:"
+              "},{color:"#00A1FC",text:"о"},{color:"#009FFC",text:"б"},{color:"#009CFC",text:"л"},{color:"#009AFC",text:"е"},{color:"#0097FC",text:"д"},{color:"#0095FC",text:"е"},{color:"#0092FC",text:"н"},{color:"#0090FC",text:"е"},{color:"#008DFC",text:"н"},{color:"#008BFC",text:"и"},{color:"#0088FC",text:"я"}],italic:0b,text:""}'
+            minecraft:tooltip_display: '{hidden_components:["minecraft:map_id","minecraft:block_state","minecraft:firework_explosion","minecraft:bees","minecraft:jukebox_playable","minecraft:block_entity_data","minecraft:banner_patterns","minecraft:bundle_contents","minecraft:pot_decorations","minecraft:charged_projectiles","minecraft:container","minecraft:instrument","minecraft:potion_contents","minecraft:tropical_fish/pattern","minecraft:container_loot","minecraft:written_book_content","minecraft:fireworks","minecraft:painting/variant"]}'
+            minecraft:custom_data: '{PublicBukkitValues:{"freakitems:arrow_id":"ice_arrow","freakitems:id":"ice_arrow"}}'
+          schema_version: 1
+        weight: 17.0
+  hraniliche:
+    items:
+      diamond:
+        item:
+          ==: org.bukkit.inventory.ItemStack
+          DataVersion: 4671
+          id: minecraft:diamond
+          count: 1
+          schema_version: 1
+        weight: 10
+  zloehraniliche:
+    items:
+      netherite:
+        weight: 5
+  barrel:
+    items:
+      item0:
+        item:
+          ==: org.bukkit.inventory.ItemStack
+          DataVersion: 4671
+          id: minecraft:splash_potion
+          count: 1
+          components:
+            minecraft:max_stack_size: '8'
+            minecraft:potion_contents: '{custom_color:0,custom_effects:[{amplifier:3b,duration:1200,id:"minecraft:strength",show_icon:1b},{amplifier:2b,duration:6000,id:"minecraft:speed",show_icon:1b},{duration:1200,id:"minecraft:haste",show_icon:1b},{amplifier:1b,duration:1,id:"minecraft:instant_damage",show_icon:1b}],potion:"minecraft:awkward"}'
+            minecraft:custom_name: '{extra:[{bold:1b,color:"#414345",text:"[★]"},{bold:1b,color:"white",text:"
+              "},{bold:1b,color:"#414345",text:"З"},{bold:1b,color:"#463E40",text:"е"},{bold:1b,color:"#4B393A",text:"л"},{bold:1b,color:"#503435",text:"ь"},{bold:1b,color:"#542E30",text:"е"},{bold:1b,color:"#59292A",text:"
+              "},{bold:1b,color:"#5E2425",text:"А"},{bold:1b,color:"#631F20",text:"с"},{bold:1b,color:"#681A1B",text:"с"},{bold:1b,color:"#6D1515",text:"а"},{bold:1b,color:"#710F10",text:"с"},{bold:1b,color:"#760A0B",text:"и"},{bold:1b,color:"#7B0505",text:"н"},{bold:1b,color:"#800000",text:"а"}],italic:0b,text:""}'
+            minecraft:custom_data: '{PublicBukkitValues:{"freakpotions:custom_id":"assasin","freakpotions:potion_uuid":"d3b22d52-9f43-4a02-98d2-be718eb3ee9e"}}'
+          schema_version: 1
+        weight: 10.0
+      item1:
+        item:
+          ==: org.bukkit.inventory.ItemStack
+          DataVersion: 4671
+          id: minecraft:dried_kelp
+          count: 16
+          components:
+            minecraft:lore: '[{extra:[{color:"gray",text:"• "},{color:"white",text:"Каст:
+              "},{color:"blue",text:"Нерушимая стена"}],italic:0b,text:""},{extra:[{color:"gray",text:"•
+              "},{color:"white",text:"Длительность: "},{color:"blue",text:"00:20"}],italic:0b,text:""},"",{extra:[{color:"gray",text:"•
+              "},{color:"white",text:"Свойства стены:"}],italic:0b,text:""},{extra:[{color:"gray",text:"
+              - "},{color:"blue",text:"Вертикальный (взгляд вверх/вниз): 00:20"}],italic:0b,text:""},{extra:[{color:"gray",text:"
+              - "},{color:"blue",text:"Горизонтальный (взгляд в стороны): 01:00"}],italic:0b,text:""},"",{color:"gray",italic:0b,text:"Стена
+              нерушима: ее нельзя"},{color:"gray",italic:0b,text:"сломать, взорвать
+              или сжечь"}]'
+            minecraft:custom_name: '{extra:[{color:"#45008A",text:"[★] "},{color:"#4C00A7",text:"П"},{color:"#5300C5",text:"л"},{color:"#5900E2",text:"а"},{color:"#6000FF",text:"ст"}],italic:0b,text:""}'
+            minecraft:custom_data: '{PublicBukkitValues:{"freakitems:id":"plast"}}'
+          schema_version: 1
+        weight: 10.0
+      item2:
+        item:
+          ==: org.bukkit.inventory.ItemStack
+          DataVersion: 4671
+          id: minecraft:tipped_arrow
+          count: 64
+          components:
+            minecraft:lore: '[{color:"red",italic:0b,text:"Замедление 9 (0:05)"},{color:"red",italic:0b,text:"Утомление
+              III (0:02)"},"",{color:"light_purple",italic:0b,text:"При применении:"},{color:"red",italic:0b,text:"-150%
+              Скорость"},{color:"red",italic:0b,text:"-30% Скорость атаки"}]'
+            minecraft:potion_contents: '{custom_color:48636}'
+            minecraft:tooltip_display: '{hidden_components:["minecraft:map_id","minecraft:block_state","minecraft:firework_explosion","minecraft:bees","minecraft:jukebox_playable","minecraft:block_entity_data","minecraft:banner_patterns","minecraft:bundle_contents","minecraft:pot_decorations","minecraft:charged_projectiles","minecraft:container","minecraft:instrument","minecraft:potion_contents","minecraft:tropical_fish/pattern","minecraft:container_loot","minecraft:written_book_content","minecraft:fireworks","minecraft:painting/variant"]}'
+            minecraft:custom_name: '{extra:[{color:"#00BDFC",text:"["},{color:"#00BAFC",text:"★"},{color:"#00B8FC",text:"]"},{color:"#00B5FC",text:"
+              "},{color:"#00B3FC",text:"С"},{color:"#00B0FC",text:"т"},{color:"#00AEFC",text:"р"},{color:"#00ABFC",text:"е"},{color:"#00A9FC",text:"л"},{color:"#00A6FC",text:"а"},{color:"#00A4FC",text:"
+              "},{color:"#00A1FC",text:"о"},{color:"#009FFC",text:"б"},{color:"#009CFC",text:"л"},{color:"#009AFC",text:"е"},{color:"#0097FC",text:"д"},{color:"#0095FC",text:"е"},{color:"#0092FC",text:"н"},{color:"#0090FC",text:"е"},{color:"#008DFC",text:"н"},{color:"#008BFC",text:"и"},{color:"#0088FC",text:"я"}],italic:0b,text:""}'
+            minecraft:custom_data: '{PublicBukkitValues:{"freakitems:arrow_id":"ice_arrow","freakitems:id":"ice_arrow"}}'
+          schema_version: 1
+        weight: 10.0
+      item3:
+        item:
+          ==: org.bukkit.inventory.ItemStack
+          DataVersion: 4671
+          id: minecraft:crossbow
+          count: 1
+          components:
+            minecraft:repair_cost: '7'
+            minecraft:lore: '[{extra:[{bold:0b,color:"gray",italic:0b,obfuscated:0b,strikethrough:0b,text:"Пронзающая
+              стрела V",underlined:0b}],text:""}]'
+            minecraft:enchantments: '{"minecraft:mending":1,"minecraft:multishot":1,"minecraft:quick_charge":3,"minecraft:unbreaking":3}'
+            minecraft:custom_name: '{extra:[{bold:0b,color:"#BF0000",italic:0b,obfuscated:1b,strikethrough:0b,text:"sss
+              ",underlined:0b},{bold:1b,color:"#BF0000",italic:0b,obfuscated:0b,strikethrough:0b,text:"А",underlined:0b},{bold:1b,color:"#C70000",italic:0b,obfuscated:0b,strikethrough:0b,text:"р",underlined:0b},{bold:1b,color:"#CF0000",italic:0b,obfuscated:0b,strikethrough:0b,text:"б",underlined:0b},{bold:1b,color:"#D70000",italic:0b,obfuscated:0b,strikethrough:0b,text:"а",underlined:0b},{bold:1b,color:"#DF0000",italic:0b,obfuscated:0b,strikethrough:0b,text:"л",underlined:0b},{bold:1b,color:"#E70000",italic:0b,obfuscated:0b,strikethrough:0b,text:"е",underlined:0b},{bold:1b,color:"#EF0000",italic:0b,obfuscated:0b,strikethrough:0b,text:"т
+              ",underlined:0b},{bold:1b,color:"#FF0000",italic:0b,obfuscated:0b,strikethrough:0b,text:"К",underlined:0b},{bold:1b,color:"#EE0101",italic:0b,obfuscated:0b,strikethrough:0b,text:"р",underlined:0b},{bold:1b,color:"#DD0202",italic:0b,obfuscated:0b,strikethrough:0b,text:"у",underlined:0b},{bold:1b,color:"#CC0303",italic:0b,obfuscated:0b,strikethrough:0b,text:"ш",underlined:0b},{bold:1b,color:"#BB0404",italic:0b,obfuscated:0b,strikethrough:0b,text:"и",underlined:0b},{bold:1b,color:"#AA0505",italic:0b,obfuscated:0b,strikethrough:0b,text:"т",underlined:0b},{bold:1b,color:"#990606",italic:0b,obfuscated:0b,strikethrough:0b,text:"е",underlined:0b},{bold:1b,color:"#880707",italic:0b,obfuscated:0b,strikethrough:0b,text:"л",underlined:0b},{bold:1b,color:"#770808",italic:0b,obfuscated:0b,strikethrough:0b,text:"я
+              ",underlined:0b},{bold:1b,color:"#770808",italic:0b,obfuscated:1b,strikethrough:0b,text:"sss",underlined:0b}],text:""}'
+            minecraft:custom_data: '{PublicBukkitValues:{"freakenchants:fe_piercing_arrow":5,"freakenchants:fe_unbreaking":3,"itemrenamerreloaded:customname_notconverted":"§x§B§F§0§0§0§0§ksss
+              §x§B§F§0§0§0§0§lА§x§C§7§0§0§0§0§lр§x§C§F§0§0§0§0§lб§x§D§7§0§0§0§0§lа§x§D§F§0§0§0§0§lл§x§E§7§0§0§0§0§lе§x§E§F§0§0§0§0§lт
+              §x§F§F§0§0§0§0§lК§x§E§E§0§1§0§1§lр§x§D§D§0§2§0§2§lу§x§C§C§0§3§0§3§lш§x§B§B§0§4§0§4§lи§x§A§A§0§5§0§5§lт§x§9§9§0§6§0§6§lе§x§8§8§0§7§0§7§lл§x§7§7§0§8§0§8§lя
+              §ksss"}}'
+          schema_version: 1
+        weight: 10.0
+      item4:
+        item:
+          ==: org.bukkit.inventory.ItemStack
+          DataVersion: 4671
+          id: minecraft:mace
+          count: 1
+          components:
+            minecraft:repair_cost: '7'
+            minecraft:lore: '[{extra:[{bold:0b,color:"gray",italic:0b,obfuscated:0b,strikethrough:0b,text:"Опытный
+              III",underlined:0b}],text:""},{extra:[{bold:0b,color:"gray",italic:0b,obfuscated:0b,strikethrough:0b,text:"Вампиризм
+              II",underlined:0b}],text:""},{extra:[{bold:0b,color:"gray",italic:0b,obfuscated:0b,strikethrough:0b,text:"Окисление
+              II",underlined:0b}],text:""},{extra:[{bold:0b,color:"gray",italic:0b,obfuscated:0b,strikethrough:0b,text:"Яд
+              III",underlined:0b}],text:""},{extra:[{bold:0b,color:"gray",italic:0b,obfuscated:0b,strikethrough:0b,text:"Детекция
+              III",underlined:0b}],text:""}]'
+            minecraft:custom_name: '{extra:[{bold:0b,color:"#BF0000",italic:0b,obfuscated:1b,strikethrough:0b,text:"sss
+              ",underlined:0b},{bold:1b,color:"#BF0000",italic:0b,obfuscated:0b,strikethrough:0b,text:"Б",underlined:0b},{bold:1b,color:"#C70000",italic:0b,obfuscated:0b,strikethrough:0b,text:"у",underlined:0b},{bold:1b,color:"#CF0000",italic:0b,obfuscated:0b,strikethrough:0b,text:"л",underlined:0b},{bold:1b,color:"#D70000",italic:0b,obfuscated:0b,strikethrough:0b,text:"а",underlined:0b},{bold:1b,color:"#DF0000",italic:0b,obfuscated:0b,strikethrough:0b,text:"в",underlined:0b},{bold:1b,color:"#E70000",italic:0b,obfuscated:0b,strikethrough:0b,text:"а
+              ",underlined:0b},{bold:1b,color:"#F70000",italic:0b,obfuscated:0b,strikethrough:0b,text:"К",underlined:0b},{bold:1b,color:"#FF0000",italic:0b,obfuscated:0b,strikethrough:0b,text:"р",underlined:0b},{bold:1b,color:"#EC0101",italic:0b,obfuscated:0b,strikethrough:0b,text:"у",underlined:0b},{bold:1b,color:"#D80202",italic:0b,obfuscated:0b,strikethrough:0b,text:"ш",underlined:0b},{bold:1b,color:"#C50303",italic:0b,obfuscated:0b,strikethrough:0b,text:"и",underlined:0b},{bold:1b,color:"#B10505",italic:0b,obfuscated:0b,strikethrough:0b,text:"т",underlined:0b},{bold:1b,color:"#9E0606",italic:0b,obfuscated:0b,strikethrough:0b,text:"е",underlined:0b},{bold:1b,color:"#8A0707",italic:0b,obfuscated:0b,strikethrough:0b,text:"л",underlined:0b},{bold:1b,color:"#770808",italic:0b,obfuscated:0b,strikethrough:0b,text:"я
+              ",underlined:0b},{bold:1b,color:"#770808",italic:0b,obfuscated:1b,strikethrough:0b,text:"sss",underlined:0b}],text:""}'
+            minecraft:enchantments: '{"minecraft:bane_of_arthropods":7,"minecraft:breach":3,"minecraft:density":5,"minecraft:fire_aspect":2,"minecraft:looting":5,"minecraft:mending":1,"minecraft:sharpness":7,"minecraft:smite":7,"minecraft:sweeping_edge":3,"minecraft:unbreaking":5}'
+            minecraft:custom_data: '{PublicBukkitValues:{"freakenchants:fe_bane_of_arthropods":7,"freakenchants:fe_detection":3,"freakenchants:fe_experienced":3,"freakenchants:fe_looting":5,"freakenchants:fe_oxidation":2,"freakenchants:fe_poison":3,"freakenchants:fe_sharpness":7,"freakenchants:fe_smite":7,"freakenchants:fe_unbreaking":5,"freakenchants:fe_vampirism":2,"itemrenamerreloaded:customname_notconverted":"§x§B§F§0§0§0§0§ksss
+              §x§B§F§0§0§0§0§lБ§x§C§7§0§0§0§0§lу§x§C§F§0§0§0§0§lл§x§D§7§0§0§0§0§lа§x§D§F§0§0§0§0§lв§x§E§7§0§0§0§0§lа
+              §x§F§7§0§0§0§0§lК§x§F§F§0§0§0§0§lр§x§E§C§0§1§0§1§lу§x§D§8§0§2§0§2§lш§x§C§5§0§3§0§3§lи§x§B§1§0§5§0§5§lт§x§9§E§0§6§0§6§lе§x§8§A§0§7§0§7§lл§x§7§7§0§8§0§8§lя
+              §ksss"}}'
+          schema_version: 1
+        weight: 10.0
+      item5:
+        item:
+          ==: org.bukkit.inventory.ItemStack
+          DataVersion: 4671
+          id: minecraft:splash_potion
+          count: 1
+          components:
+            minecraft:max_stack_size: '8'
+            minecraft:potion_contents: '{custom_color:255,custom_effects:[{amplifier:1b,duration:1800,id:"minecraft:weakness",show_icon:1b},{amplifier:1b,duration:200,id:"minecraft:mining_fatigue",show_icon:1b},{amplifier:2b,duration:1800,id:"minecraft:wither",show_icon:1b},{duration:200,id:"minecraft:blindness",show_icon:1b}],potion:"minecraft:awkward"}'
+            minecraft:custom_name: '{extra:[{bold:1b,color:"#3F0D9A",text:"[★]"},{bold:1b,color:"white",text:"
+              "},{bold:1b,color:"#3F0D9A",text:"С"},{bold:1b,color:"#31209F",text:"н"},{bold:1b,color:"#2332A5",text:"о"},{bold:1b,color:"#1545AA",text:"т"},{bold:1b,color:"#0758AF",text:"в"},{bold:1b,color:"#0C66B8",text:"о"},{bold:1b,color:"#2371C4",text:"р"},{bold:1b,color:"#3A7CD1",text:"н"},{bold:1b,color:"#5287DD",text:"о"},{bold:1b,color:"#6992E9",text:"е"}],italic:0b,text:""}'
+            minecraft:custom_data: '{PublicBukkitValues:{"freakpotions:custom_id":"sleeping","freakpotions:potion_uuid":"a6f39ed7-654a-40fa-9674-5eefc532b13a"}}'
+          schema_version: 1
+        weight: 10.0
+      item6:
+        item:
+          ==: org.bukkit.inventory.ItemStack
+          DataVersion: 4671
+          id: minecraft:player_head
+          count: 1
+          components:
+            minecraft:profile: '{id:[I;-98304036,1839086403,-1275461694,889027766],name:"",properties:[{name:"textures",value:"ewogICJ0aW1lc3RhbXAiIDogMTc1MDM1NDQ1NTE5MiwKICAicHJvZmlsZUlkIiA6ICJkOTcwYzEzZTM4YWI0NzlhOTY1OGM1ZDQ1MjZkMTM0YiIsCiAgInByb2ZpbGVOYW1lIiA6ICJDcmltcHlMYWNlODUxMjciLAogICJzaWduYXR1cmVSZXF1aXJlZCIgOiB0cnVlLAogICJ0ZXh0dXJlcyIgOiB7CiAgICAiU0tJTiIgOiB7CiAgICAgICJ1cmwiIDogImh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvODFlOTY5ODQ1OGI3ODQxYzk2YWU0ZjI0ZWM4NGFlMDE3MjQxMDA2NDFjNTY0ZTJhN2IxODVmNDA2ZThlZDIzIiwKICAgICAgIm1ldGFkYXRhIiA6IHsKICAgICAgICAibW9kZWwiIDogInNsaW0iCiAgICAgIH0KICAgIH0KICB9Cn0="}]}'
+            minecraft:attribute_modifiers: '[{amount:2.5d,id:"funtalismans:attr_sphere-titan_armor_offhand",operation:"add_value",slot:"offhand",type:"minecraft:armor"},{amount:2.5d,id:"funtalismans:attr_sphere-titan_armor_toughness_offhand",operation:"add_value",slot:"offhand",type:"minecraft:armor_toughness"},{amount:-0.15d,id:"funtalismans:attr_sphere-titan_movement_speed_offhand",operation:"add_multiplied_base",slot:"offhand",type:"minecraft:movement_speed"}]'
+            minecraft:lore: '[{color:"gray",italic:0b,text:"Мощь Титанов крепка,"},{color:"gray",italic:0b,text:"Дарует
+              стойкость стали"},{color:"gray",italic:0b,text:"Но тяжелит шаг."}]'
+            minecraft:custom_name: '{extra:[{color:"#FF0000",text:"[★]"},{color:"#FF6600",text:"
+              Сфера Титан"}],italic:0b,text:""}'
+            minecraft:custom_data: '{PublicBukkitValues:{"funtalismans:talisman_definition_hash":"dbdccd98732eab46f165f689d3bbc0e73b4876b65dbb39c4f8be1e040b1462cc","funtalismans:talisman_id":"sphere-titan","funtalismans:texture":"base64:ewogICJ0aW1lc3RhbXAiIDogMTc1MDM1NDQ1NTE5MiwKICAicHJvZmlsZUlkIiA6ICJkOTcwYzEzZTM4YWI0NzlhOTY1OGM1ZDQ1MjZkMTM0YiIsCiAgInByb2ZpbGVOYW1lIiA6ICJDcmltcHlMYWNlODUxMjciLAogICJzaWduYXR1cmVSZXF1aXJlZCIgOiB0cnVlLAogICJ0ZXh0dXJlcyIgOiB7CiAgICAiU0tJTiIgOiB7CiAgICAgICJ1cmwiIDogImh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvODFlOTY5ODQ1OGI3ODQxYzk2YWU0ZjI0ZWM4NGFlMDE3MjQxMDA2NDFjNTY0ZTJhN2IxODVmNDA2ZThlZDIzIiwKICAgICAgIm1ldGFkYXRhIiA6IHsKICAgICAgICAibW9kZWwiIDogInNsaW0iCiAgICAgIH0KICAgIH0KICB9Cn0="}}'
+          schema_version: 1
+        weight: 10.0
+      item7:
+        item:
+          ==: org.bukkit.inventory.ItemStack
+          DataVersion: 4671
+          id: minecraft:totem_of_undying
+          count: 1
+          components:
+            minecraft:attribute_modifiers: '[{amount:5.0d,id:"funtalismans:attr_tal-yarosti_attack_damage_offhand",operation:"add_value",slot:"offhand",type:"minecraft:attack_damage"},{amount:-4.0d,id:"funtalismans:attr_tal-yarosti_max_health_offhand",operation:"add_value",slot:"offhand",type:"minecraft:max_health"}]'
+            minecraft:lore: '[{color:"gray",italic:0b,text:"Чистая, дикая агрессия."},{color:"gray",italic:0b,text:"Граничит
+              с безумием,"},{color:"gray",italic:0b,text:"Меняя жизнь на урон."}]'
+            minecraft:enchantment_glint_override: 1b
+            minecraft:custom_name: '{extra:[{color:"#FF0000",text:"[★]"},{color:"#FF6600",text:"
+              Талисман Ярости"}],italic:0b,text:""}'
+            minecraft:custom_model_data: '{floats:[5.0f]}'
+            minecraft:custom_data: '{PublicBukkitValues:{"funtalismans:talisman_definition_hash":"f575a9ac3ad871502ad6615e7b21a50a8dc9e3d7c5127e7971e1fa9d8a5d238f","funtalismans:talisman_id":"tal-yarosti"}}'
+          schema_version: 1
+        weight: 10.0
+      item8:
+        item:
+          ==: org.bukkit.inventory.ItemStack
+          DataVersion: 4671
+          id: minecraft:totem_of_undying
+          count: 1
+          components:
+            minecraft:attribute_modifiers: '[{amount:2.0d,id:"funtalismans:attr_tal-vihrya_max_health_offhand",operation:"add_value",slot:"offhand",type:"minecraft:max_health"},{amount:0.15d,id:"funtalismans:attr_tal-vihrya_movement_speed_offhand",operation:"add_multiplied_base",slot:"offhand",type:"minecraft:movement_speed"},{amount:0.15d,id:"funtalismans:attr_tal-vihrya_attack_speed_offhand",operation:"add_multiplied_base",slot:"offhand",type:"minecraft:attack_speed"}]'
+            minecraft:lore: '[{color:"gray",italic:0b,text:"Вихрь не знает покоя,"},{color:"gray",italic:0b,text:"Ускоряя
+              владельца"},{color:"gray",italic:0b,text:"И закаляя его дух."}]'
+            minecraft:enchantment_glint_override: 1b
+            minecraft:custom_name: '{extra:[{color:"#FF0000",text:"[★]"},{color:"#FF6600",text:"
+              Талисман Вихря"}],italic:0b,text:""}'
+            minecraft:custom_model_data: '{floats:[2.0f]}'
+            minecraft:custom_data: '{PublicBukkitValues:{"funtalismans:talisman_definition_hash":"81e84f7587a6f93393c9e128a56766da49597c58c8aecdb576f5f4f65ac89fae","funtalismans:talisman_id":"tal-vihrya"}}'
+          schema_version: 1
+        weight: 10.0
+      item9:
+        item:
+          ==: org.bukkit.inventory.ItemStack
+          DataVersion: 4671
+          id: minecraft:splash_potion
+          count: 1
+          components:
+            minecraft:max_stack_size: '8'
+            minecraft:potion_contents: '{custom_color:8453888,custom_effects:[{duration:12000,id:"minecraft:resistance",show_icon:1b},{duration:12000,id:"minecraft:fire_resistance",show_icon:1b},{amplifier:2b,duration:1200,id:"minecraft:health_boost",show_icon:1b},{amplifier:2b,duration:18000,id:"minecraft:invisibility",show_icon:1b}],potion:"minecraft:awkward"}'
+            minecraft:custom_name: '{extra:[{bold:1b,color:"#D1FF5B",text:"[★]"},{bold:1b,color:"white",text:"
+              "},{bold:1b,color:"#D1FF5B",text:"З"},{bold:1b,color:"#D6FF6C",text:"е"},{bold:1b,color:"#DBFF7D",text:"л"},{bold:1b,color:"#E0FF8E",text:"ь"},{bold:1b,color:"#E4FFA0",text:"е"},{bold:1b,color:"#E9FFB1",text:"
+              "},{bold:1b,color:"#EEFFC2",text:"П"},{bold:1b,color:"#F3FFD3",text:"а"},{bold:1b,color:"#EEFFC2",text:"л"},{bold:1b,color:"#E9FFB1",text:"л"},{bold:1b,color:"#E4FFA0",text:"а"},{bold:1b,color:"#E0FF8E",text:"д"},{bold:1b,color:"#DBFF7D",text:"и"},{bold:1b,color:"#D6FF6C",text:"н"},{bold:1b,color:"#D1FF5B",text:"а"}],italic:0b,text:""}'
+            minecraft:custom_data: '{PublicBukkitValues:{"freakpotions:custom_id":"palladin","freakpotions:potion_uuid":"6f57d18b-84c1-4f24-9fc4-bfdecf80f8de"}}'
+          schema_version: 1
+        weight: 10.0
+      item10:
+        item:
+          ==: org.bukkit.inventory.ItemStack
+          DataVersion: 4671
+          id: minecraft:splash_potion
+          count: 1
+          components:
+            minecraft:max_stack_size: '8'
+            minecraft:potion_contents: '{custom_color:16777215,custom_effects:[{amplifier:2b,duration:1200,id:"minecraft:regeneration",show_icon:1b},{amplifier:1b,duration:12000,id:"minecraft:invisibility",show_icon:1b},{amplifier:1b,duration:1,id:"minecraft:instant_health",show_icon:1b}],potion:"minecraft:awkward"}'
+            minecraft:custom_name: '{extra:[{bold:1b,color:"#FFFFCB",text:"[★]"},{bold:1b,color:"white",text:"
+              "},{bold:1b,color:"#FFFFCB",text:"С"},{bold:1b,color:"#FFFFBC",text:"в"},{bold:1b,color:"#FFFFAC",text:"я"},{bold:1b,color:"#FFFF9D",text:"т"},{bold:1b,color:"#FFFF8E",text:"а"},{bold:1b,color:"#FFFF7F",text:"я"},{bold:1b,color:"#FFFE6F",text:"
+              "},{bold:1b,color:"#FFFE60",text:"в"},{bold:1b,color:"#FFFE51",text:"о"},{bold:1b,color:"#FFFE41",text:"д"},{bold:1b,color:"#FFFE32",text:"а"}],italic:0b,text:""}'
+            minecraft:custom_data: '{PublicBukkitValues:{"freakpotions:custom_id":"holy_water","freakpotions:potion_uuid":"bca66dbf-e18f-4e76-9f82-e35c26eb3a0b"}}'
+          schema_version: 1
+        weight: 10.0
+      item11:
+        item:
+          ==: org.bukkit.inventory.ItemStack
+          DataVersion: 4671
+          id: minecraft:splash_potion
+          count: 1
+          components:
+            minecraft:max_stack_size: '8'
+            minecraft:potion_contents: '{custom_color:16737996,custom_effects:[{amplifier:8b,duration:200,id:"minecraft:slowness",show_icon:1b},{amplifier:4b,duration:400,id:"minecraft:speed",show_icon:1b},{amplifier:8b,duration:100,id:"minecraft:blindness",show_icon:1b},{duration:3600,id:"minecraft:glowing",show_icon:1b}],potion:"minecraft:awkward"}'
+            minecraft:custom_name: '{extra:[{bold:1b,color:"#FF1493",text:"[★]"},{bold:1b,color:"white",text:"
+              "},{bold:1b,color:"#FF0055",text:"Х"},{bold:1b,color:"#FF3F3D",text:"л"},{bold:1b,color:"#FF7E24",text:"о"},{bold:1b,color:"#FFBD0C",text:"п"},{bold:1b,color:"#DBE21D",text:"у"},{bold:1b,color:"#92EC57",text:"ш"},{bold:1b,color:"#49F592",text:"к"},{bold:1b,color:"#00FFCC",text:"а"}],italic:0b,text:""}'
+            minecraft:custom_data: '{PublicBukkitValues:{"freakpotions:custom_id":"clapper","freakpotions:potion_uuid":"386fd72d-dc18-4ec5-8105-8cfd4ca59375"}}'
+          schema_version: 1
+        weight: 10.0
+      item12:
+        item:
+          ==: org.bukkit.inventory.ItemStack
+          DataVersion: 4671
+          id: minecraft:splash_potion
+          count: 1
+          components:
+            minecraft:max_stack_size: '8'
+            minecraft:potion_contents: '{custom_color:25600,custom_effects:[{amplifier:1b,duration:400,id:"minecraft:poison",show_icon:1b},{amplifier:1b,duration:400,id:"minecraft:wither",show_icon:1b},{amplifier:2b,duration:400,id:"minecraft:slowness",show_icon:1b},{amplifier:4b,duration:400,id:"minecraft:hunger",show_icon:1b},{duration:400,id:"minecraft:glowing",show_icon:1b}],potion:"minecraft:awkward"}'
+            minecraft:custom_name: '{extra:[{bold:1b,color:"#FFF73A",text:"[★]"},{bold:1b,color:"white",text:"
+              "},{bold:1b,color:"#FFF73A",text:"З"},{bold:1b,color:"#F7F550",text:"е"},{bold:1b,color:"#EEF366",text:"л"},{bold:1b,color:"#E6F17C",text:"ь"},{bold:1b,color:"#DDF093",text:"е"},{bold:1b,color:"#D5EEA9",text:"
+              "},{bold:1b,color:"#CCECBF",text:"Р"},{bold:1b,color:"#C4EDBF",text:"а"},{bold:1b,color:"#BCF0AA",text:"д"},{bold:1b,color:"#B4F394",text:"и"},{bold:1b,color:"#ABF67F",text:"а"},{bold:1b,color:"#A3F969",text:"ц"},{bold:1b,color:"#9BFC54",text:"и"},{bold:1b,color:"#93FF3E",text:"и"}],italic:0b,text:""}'
+            minecraft:custom_data: '{PublicBukkitValues:{"freakpotions:custom_id":"radiation","freakpotions:potion_uuid":"0b9ba158-31d8-4372-8b1e-e6b9ffe6fa51"}}'
+          schema_version: 1
+        weight: 10.0
+      item13:
+        item:
+          ==: org.bukkit.inventory.ItemStack
+          DataVersion: 4671
+          id: minecraft:splash_potion
+          count: 1
+          components:
+            minecraft:max_stack_size: '8'
+            minecraft:potion_contents: '{custom_color:16776960,custom_effects:[{amplifier:4b,duration:600,id:"minecraft:strength",show_icon:1b},{amplifier:3b,duration:600,id:"minecraft:slowness",show_icon:1b}],potion:"minecraft:awkward"}'
+            minecraft:custom_name: '{extra:[{bold:1b,color:"#8B0000",text:"[★]"},{bold:1b,color:"white",text:"
+              "},{bold:1b,color:"#8B0000",text:"З"},{bold:1b,color:"#A20E00",text:"е"},{bold:1b,color:"#B91C00",text:"л"},{bold:1b,color:"#D12900",text:"ь"},{bold:1b,color:"#E83700",text:"е"},{bold:1b,color:"#FF4500",text:"
+              "},{bold:1b,color:"#FF5300",text:"Г"},{bold:1b,color:"#FF6100",text:"н"},{bold:1b,color:"#FF7000",text:"е"},{bold:1b,color:"#FF7E00",text:"в"},{bold:1b,color:"#FF8C00",text:"а"}],italic:0b,text:""}'
+            minecraft:custom_data: '{PublicBukkitValues:{"freakpotions:custom_id":"rage","freakpotions:potion_uuid":"d0038abb-45fe-4982-853b-b2f55c3d7f56"}}'
+          schema_version: 1
+        weight: 10.0
+      item14:
+        item:
+          ==: org.bukkit.inventory.ItemStack
+          DataVersion: 4671
+          id: minecraft:splash_potion
+          count: 1
+          components:
+            minecraft:max_stack_size: '8'
+            minecraft:potion_contents: '{custom_color:255,custom_effects:[{amplifier:1b,duration:1800,id:"minecraft:weakness",show_icon:1b},{amplifier:1b,duration:200,id:"minecraft:mining_fatigue",show_icon:1b},{amplifier:2b,duration:1800,id:"minecraft:wither",show_icon:1b},{duration:200,id:"minecraft:blindness",show_icon:1b}],potion:"minecraft:awkward"}'
+            minecraft:custom_name: '{extra:[{bold:1b,color:"#3F0D9A",text:"[★]"},{bold:1b,color:"white",text:"
+              "},{bold:1b,color:"#3F0D9A",text:"С"},{bold:1b,color:"#31209F",text:"н"},{bold:1b,color:"#2332A5",text:"о"},{bold:1b,color:"#1545AA",text:"т"},{bold:1b,color:"#0758AF",text:"в"},{bold:1b,color:"#0C66B8",text:"о"},{bold:1b,color:"#2371C4",text:"р"},{bold:1b,color:"#3A7CD1",text:"н"},{bold:1b,color:"#5287DD",text:"о"},{bold:1b,color:"#6992E9",text:"е"}],italic:0b,text:""}'
+            minecraft:custom_data: '{PublicBukkitValues:{"freakpotions:custom_id":"sleeping","freakpotions:potion_uuid":"a6f39ed7-654a-40fa-9674-5eefc532b13a"}}'
+          schema_version: 1
+        weight: 10.0
+      item15:
+        item:
+          ==: org.bukkit.inventory.ItemStack
+          DataVersion: 4671
+          id: minecraft:golden_carrot
+          count: 7
+          schema_version: 1
+        weight: 10.0
+      item16:
+        item:
+          ==: org.bukkit.inventory.ItemStack
+          DataVersion: 4671
+          id: minecraft:golden_apple
+          count: 4
+          schema_version: 1
+        weight: 10.0
+  barrels:
+    items:
+      item0:
+        item:
+          ==: org.bukkit.inventory.ItemStack
+          DataVersion: 4671
+          id: minecraft:splash_potion
+          count: 1
+          components:
+            minecraft:max_stack_size: '8'
+            minecraft:potion_contents: '{custom_color:0,custom_effects:[{amplifier:3b,duration:1200,id:"minecraft:strength",show_icon:1b},{amplifier:2b,duration:6000,id:"minecraft:speed",show_icon:1b},{duration:1200,id:"minecraft:haste",show_icon:1b},{amplifier:1b,duration:1,id:"minecraft:instant_damage",show_icon:1b}],potion:"minecraft:awkward"}'
+            minecraft:custom_name: '{extra:[{bold:1b,color:"#414345",text:"[★]"},{bold:1b,color:"white",text:"
+              "},{bold:1b,color:"#414345",text:"З"},{bold:1b,color:"#463E40",text:"е"},{bold:1b,color:"#4B393A",text:"л"},{bold:1b,color:"#503435",text:"ь"},{bold:1b,color:"#542E30",text:"е"},{bold:1b,color:"#59292A",text:"
+              "},{bold:1b,color:"#5E2425",text:"А"},{bold:1b,color:"#631F20",text:"с"},{bold:1b,color:"#681A1B",text:"с"},{bold:1b,color:"#6D1515",text:"а"},{bold:1b,color:"#710F10",text:"с"},{bold:1b,color:"#760A0B",text:"и"},{bold:1b,color:"#7B0505",text:"н"},{bold:1b,color:"#800000",text:"а"}],italic:0b,text:""}'
+            minecraft:custom_data: '{PublicBukkitValues:{"freakpotions:custom_id":"assasin","freakpotions:potion_uuid":"d3b22d52-9f43-4a02-98d2-be718eb3ee9e"}}'
+          schema_version: 1
+        weight: 10.0
+      item1:
+        item:
+          ==: org.bukkit.inventory.ItemStack
+          DataVersion: 4671
+          id: minecraft:splash_potion
+          count: 1
+          components:
+            minecraft:max_stack_size: '8'
+            minecraft:potion_contents: '{custom_color:0,custom_effects:[{amplifier:3b,duration:1200,id:"minecraft:strength",show_icon:1b},{amplifier:2b,duration:6000,id:"minecraft:speed",show_icon:1b},{duration:1200,id:"minecraft:haste",show_icon:1b},{amplifier:1b,duration:1,id:"minecraft:instant_damage",show_icon:1b}],potion:"minecraft:awkward"}'
+            minecraft:custom_name: '{extra:[{bold:1b,color:"#414345",text:"[★]"},{bold:1b,color:"white",text:"
+              "},{bold:1b,color:"#414345",text:"З"},{bold:1b,color:"#463E40",text:"е"},{bold:1b,color:"#4B393A",text:"л"},{bold:1b,color:"#503435",text:"ь"},{bold:1b,color:"#542E30",text:"е"},{bold:1b,color:"#59292A",text:"
+              "},{bold:1b,color:"#5E2425",text:"А"},{bold:1b,color:"#631F20",text:"с"},{bold:1b,color:"#681A1B",text:"с"},{bold:1b,color:"#6D1515",text:"а"},{bold:1b,color:"#710F10",text:"с"},{bold:1b,color:"#760A0B",text:"и"},{bold:1b,color:"#7B0505",text:"н"},{bold:1b,color:"#800000",text:"а"}],italic:0b,text:""}'
+            minecraft:custom_data: '{PublicBukkitValues:{"freakpotions:custom_id":"assasin","freakpotions:potion_uuid":"8fa6cf5e-ffe1-47a2-8150-bb6ae275a577"}}'
+          schema_version: 1
+        weight: 10.0
+      item2:
+        item:
+          ==: org.bukkit.inventory.ItemStack
+          DataVersion: 4671
+          id: minecraft:totem_of_undying
+          count: 1
+          schema_version: 1
+        weight: 10.0
+      item3:
+        item:
+          ==: org.bukkit.inventory.ItemStack
+          DataVersion: 4671
+          id: minecraft:totem_of_undying
+          count: 1
+          components:
+            minecraft:attribute_modifiers: '[{amount:2.0d,id:"funtalismans:attr_tal-vihrya_max_health_offhand",operation:"add_value",slot:"offhand",type:"minecraft:max_health"},{amount:0.15d,id:"funtalismans:attr_tal-vihrya_movement_speed_offhand",operation:"add_multiplied_base",slot:"offhand",type:"minecraft:movement_speed"},{amount:0.15d,id:"funtalismans:attr_tal-vihrya_attack_speed_offhand",operation:"add_multiplied_base",slot:"offhand",type:"minecraft:attack_speed"}]'
+            minecraft:lore: '[{color:"gray",italic:0b,text:"Вихрь не знает покоя,"},{color:"gray",italic:0b,text:"Ускоряя
+              владельца"},{color:"gray",italic:0b,text:"И закаляя его дух."}]'
+            minecraft:enchantment_glint_override: 1b
+            minecraft:custom_name: '{extra:[{color:"#FF0000",text:"[★]"},{color:"#FF6600",text:"
+              Талисман Вихря"}],italic:0b,text:""}'
+            minecraft:custom_model_data: '{floats:[2.0f]}'
+            minecraft:custom_data: '{PublicBukkitValues:{"funtalismans:talisman_definition_hash":"81e84f7587a6f93393c9e128a56766da49597c58c8aecdb576f5f4f65ac89fae","funtalismans:talisman_id":"tal-vihrya"}}'
+          schema_version: 1
+        weight: 10.0
+      item4:
+        item:
+          ==: org.bukkit.inventory.ItemStack
+          DataVersion: 4671
+          id: minecraft:totem_of_undying
+          count: 1
+          components:
+            minecraft:attribute_modifiers: '[{amount:5.0d,id:"funtalismans:attr_tal-yarosti_attack_damage_offhand",operation:"add_value",slot:"offhand",type:"minecraft:attack_damage"},{amount:-4.0d,id:"funtalismans:attr_tal-yarosti_max_health_offhand",operation:"add_value",slot:"offhand",type:"minecraft:max_health"}]'
+            minecraft:lore: '[{color:"gray",italic:0b,text:"Чистая, дикая агрессия."},{color:"gray",italic:0b,text:"Граничит
+              с безумием,"},{color:"gray",italic:0b,text:"Меняя жизнь на урон."}]'
+            minecraft:enchantment_glint_override: 1b
+            minecraft:custom_name: '{extra:[{color:"#FF0000",text:"[★]"},{color:"#FF6600",text:"
+              Талисман Ярости"}],italic:0b,text:""}'
+            minecraft:custom_model_data: '{floats:[5.0f]}'
+            minecraft:custom_data: '{PublicBukkitValues:{"funtalismans:talisman_definition_hash":"f575a9ac3ad871502ad6615e7b21a50a8dc9e3d7c5127e7971e1fa9d8a5d238f","funtalismans:talisman_id":"tal-yarosti"}}'
+          schema_version: 1
+        weight: 10.0
+      item5:
+        item:
+          ==: org.bukkit.inventory.ItemStack
+          DataVersion: 4671
+          id: minecraft:dried_kelp
+          count: 16
+          components:
+            minecraft:lore: '[{extra:[{color:"gray",text:"• "},{color:"white",text:"Каст:
+              "},{color:"blue",text:"Нерушимая стена"}],italic:0b,text:""},{extra:[{color:"gray",text:"•
+              "},{color:"white",text:"Длительность: "},{color:"blue",text:"00:20"}],italic:0b,text:""},"",{extra:[{color:"gray",text:"•
+              "},{color:"white",text:"Свойства стены:"}],italic:0b,text:""},{extra:[{color:"gray",text:"
+              - "},{color:"blue",text:"Вертикальный (взгляд вверх/вниз): 00:20"}],italic:0b,text:""},{extra:[{color:"gray",text:"
+              - "},{color:"blue",text:"Горизонтальный (взгляд в стороны): 01:00"}],italic:0b,text:""},"",{color:"gray",italic:0b,text:"Стена
+              нерушима: ее нельзя"},{color:"gray",italic:0b,text:"сломать, взорвать
+              или сжечь"}]'
+            minecraft:custom_name: '{extra:[{color:"#45008A",text:"[★] "},{color:"#4C00A7",text:"П"},{color:"#5300C5",text:"л"},{color:"#5900E2",text:"а"},{color:"#6000FF",text:"ст"}],italic:0b,text:""}'
+            minecraft:custom_data: '{PublicBukkitValues:{"freakitems:id":"plast"}}'
+          schema_version: 1
+        weight: 10.0
+      item6:
+        item:
+          ==: org.bukkit.inventory.ItemStack
+          DataVersion: 4671
+          id: minecraft:tipped_arrow
+          count: 64
+          components:
+            minecraft:lore: '[{color:"red",italic:0b,text:"Замедление 9 (0:05)"},{color:"red",italic:0b,text:"Утомление
+              III (0:02)"},"",{color:"light_purple",italic:0b,text:"При применении:"},{color:"red",italic:0b,text:"-150%
+              Скорость"},{color:"red",italic:0b,text:"-30% Скорость атаки"}]'
+            minecraft:potion_contents: '{custom_color:48636}'
+            minecraft:custom_name: '{extra:[{color:"#00BDFC",text:"["},{color:"#00BAFC",text:"★"},{color:"#00B8FC",text:"]"},{color:"#00B5FC",text:"
+              "},{color:"#00B3FC",text:"С"},{color:"#00B0FC",text:"т"},{color:"#00AEFC",text:"р"},{color:"#00ABFC",text:"е"},{color:"#00A9FC",text:"л"},{color:"#00A6FC",text:"а"},{color:"#00A4FC",text:"
+              "},{color:"#00A1FC",text:"о"},{color:"#009FFC",text:"б"},{color:"#009CFC",text:"л"},{color:"#009AFC",text:"е"},{color:"#0097FC",text:"д"},{color:"#0095FC",text:"е"},{color:"#0092FC",text:"н"},{color:"#0090FC",text:"е"},{color:"#008DFC",text:"н"},{color:"#008BFC",text:"и"},{color:"#0088FC",text:"я"}],italic:0b,text:""}'
+            minecraft:tooltip_display: '{hidden_components:["minecraft:map_id","minecraft:block_state","minecraft:firework_explosion","minecraft:bees","minecraft:jukebox_playable","minecraft:block_entity_data","minecraft:banner_patterns","minecraft:bundle_contents","minecraft:pot_decorations","minecraft:charged_projectiles","minecraft:container","minecraft:instrument","minecraft:potion_contents","minecraft:tropical_fish/pattern","minecraft:container_loot","minecraft:written_book_content","minecraft:fireworks","minecraft:painting/variant"]}'
+            minecraft:custom_data: '{PublicBukkitValues:{"freakitems:arrow_id":"ice_arrow","freakitems:id":"ice_arrow"}}'
+          schema_version: 1
+        weight: 10.0
+      item7:
+        item:
+          ==: org.bukkit.inventory.ItemStack
+          DataVersion: 4671
+          id: minecraft:golden_apple
+          count: 4
+          schema_version: 1
+        weight: 10.0
+  barrelss:
+    items: {}
